@@ -219,10 +219,88 @@
           </div>
         </article>
 
-        <!-- 02 ACT -->
-        <article class="case reveal" style="--c: var(--teal)">
+        <!-- 02 MAZE RACE -->
+        <article class="case reveal" id="maze-race" style="--c: var(--violet)">
           <div class="case-head">
             <span class="case-num mono">02</span>
+            <div>
+              <h3>Maze Race: a two-player game built entirely in FPGA logic</h3>
+              <p class="case-sub mono">ECE241 final project · Verilog · DE1-SoC (Cyclone V) · PS/2 · VGA · with Holly Liu</p>
+            </div>
+          </div>
+          <p class="case-copy">
+            Two players share one PS/2 keyboard and race through three rounds of increasingly difficult mazes on a VGA monitor.
+            Both players move automatically, so every turn has to be timed. Coins make you faster and can be spent on armour
+            against patrolling enemies. Every part of the game, from decoding a key press to drawing pixels, is digital logic on
+            the FPGA, with no processor or software.
+          </p>
+
+          <div class="maze-media">
+            <figure class="media media-main">
+              <video controls preload="none" playsinline poster="assets/maze-race/race.jpg">
+                <source src="assets/maze-race/demo.mp4" type="video/mp4" />
+              </video>
+              <figcaption class="mono">62 s gameplay, title screen to GAME OVER, running live on the board</figcaption>
+            </figure>
+            <figure class="media">
+              <img src="assets/maze-race/game-over.jpg" alt="VGA monitor showing the GAME OVER, P2 WINS banner" loading="lazy" width="1280" height="720" />
+              <figcaption class="mono">Match result banner</figcaption>
+            </figure>
+            <figure class="media">
+              <img src="assets/maze-race/board.jpg" alt="DE1-SoC board with VGA and PS/2 cables and lit seven-segment displays" loading="lazy" width="1280" height="720" />
+              <figcaption class="mono">DE1-SoC with PS/2 and VGA</figcaption>
+            </figure>
+          </div>
+
+          <div class="flow" aria-label="Signal flow">
+            <div class="flow-node"><b>PS/2 RX</b><span>frame + odd parity</span></div>
+            <div class="flow-link"></div>
+            <div class="flow-node"><b>Game FSM</b><span>8 states · 3 rounds</span></div>
+            <div class="flow-link"></div>
+            <div class="flow-node"><b>Arbiter</b><span>5 actors · req/ack</span></div>
+            <div class="flow-link"></div>
+            <div class="flow-node"><b>Renderer</b><span>12×12 tile redraw</span></div>
+            <div class="flow-link"></div>
+            <div class="flow-node flow-hot"><b>VGA</b><span>320×240 → 640×480</span></div>
+          </div>
+
+          <div class="case-grid">
+            <div>
+              <p class="kicker mono">design highlights</p>
+              <ul class="xp-list">
+                <li>The <b>PS/2 receiver</b> synchronises the keyboard clock to the 50&nbsp;MHz system clock and checks each 11-bit frame's start, stop and odd-parity bits; make/break tracking gives exactly one turn per key press.</li>
+                <li><b>12 symmetric mazes</b> generated offline in Python live in on-chip ROM. A free-running 16-bit LFSR picks the layout, and the ROM address is {map, row, column}, so no multiplier is needed.</li>
+                <li>A <b>fixed-priority arbiter</b> with a req/ack handshake lets 5 moving objects share one renderer, which redraws only the two 12×12 tiles a move touches instead of all 300 cells.</li>
+                <li>Text banners and the status sidebar are drawn by scanners with no extra frame buffers; BCD counters and comparator-based binary-to-decimal conversion avoid multipliers and dividers.</li>
+              </ul>
+            </div>
+            <div class="metrics">
+              <div class="metric"><b>6%</b><span>of FPGA logic (1,925 ALMs)</span></div>
+              <div class="metric"><b>0</b><span>DSP blocks used</span></div>
+              <div class="metric"><b>8.1 ns</b><span>setup slack at 50&nbsp;MHz</span></div>
+              <div class="metric"><b>9</b><span>self-checking ModelSim testbenches</span></div>
+            </div>
+          </div>
+
+          <div class="maze-foot">
+            <div>
+              <p class="kicker mono">my part</p>
+              <div class="chips">
+                <span>PS/2 receiver &amp; key decoder</span><span>Game FSM</span><span>Map select &amp; maze ROM</span><span>Map &amp; route scripts (Python)</span><span>Renderer &amp; draw arbiter</span><span>Text banners</span><span>Round timer &amp; HEX display</span>
+              </div>
+              <p class="maze-credit">Holly built player movement, coins and armour, enemy patrols, cell colouring and the status sidebar. We did integration, testbenches and board testing together.</p>
+            </div>
+            <a class="diagram-link" href="assets/maze-race/block-diagram.png" target="_blank" rel="noopener">
+              <img src="assets/maze-race/block-diagram.png" alt="Maze Race hardware block diagram" loading="lazy" width="1920" height="1080" />
+              <span class="mono">Full hardware block diagram ↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 03 ACT -->
+        <article class="case reveal" style="--c: var(--teal)">
+          <div class="case-head">
+            <span class="case-num mono">03</span>
             <div>
               <h3>From human demos to an NPU: imitation learning on the edge</h3>
               <p class="case-sub mono">NXP · ACT · LeRobot · ONNX · i.MX 95 + Kinara Ara-2</p>
@@ -268,10 +346,10 @@
           </div>
         </article>
 
-        <!-- 03 CONTROL -->
+        <!-- 04 CONTROL -->
         <article class="case reveal" style="--c: var(--blue)">
           <div class="case-head">
-            <span class="case-num mono">03</span>
+            <span class="case-num mono">04</span>
             <div>
               <h3>Three control paths, one RoArm M3</h3>
               <p class="case-sub mono">NXP · ROS 2 Humble · MoveIt 2 · MuJoCo (Unitree SDK DDS) · ESP32 UART</p>
@@ -324,19 +402,13 @@
           </div>
         </article>
 
-        <!-- 04 small cards -->
-        <div class="mini-grid mini-grid-2">
+        <!-- 05 small card -->
+        <div class="mini-grid mini-grid-1">
           <article class="mini reveal glow-card" style="--c: var(--teal)">
-            <span class="case-num mono">04</span>
+            <span class="case-num mono">05</span>
             <h3>EMC mitigation playbook</h3>
             <p>On a corner-radar module, harness-dependent common-mode emissions were brought down <b>two CISPR&nbsp;25 classes</b> with a high-current common-mode choke on the supply line. At IC level, a 2–3&nbsp;MHz conducted peak was suppressed with feedthrough and bulk decoupling capacitors. Each fix was verified by re-test.</p>
             <div class="chips"><span>Filtering</span><span>Grounding</span><span>Shielding</span></div>
-          </article>
-          <article class="mini reveal glow-card" style="--c: var(--amber)">
-            <span class="case-num mono">05</span>
-            <h3>Digital systems on FPGA</h3>
-            <p>Verilog design, simulation in ModelSim, and synthesis in Quartus for the DE1-SoC in ECE241.</p>
-            <div class="chips"><span>Verilog</span><span>Quartus</span><span>ModelSim</span></div>
           </article>
         </div>
       </section>
@@ -354,6 +426,7 @@
           <div class="skill reveal"><h3><i class="dot dot-violet"></i>Robotics &amp; ML</h3><p>ROS&nbsp;2 Humble · MoveIt&nbsp;2 · RViz · MuJoCo · FK / IK · PyTorch · LeRobot · ACT · ONNX · INT8 quantization · OpenCV</p></div>
           <div class="skill reveal"><h3><i class="dot dot-teal"></i>Languages</h3><p>Verilog · Python · C / C++ · MATLAB · Simulink · LaTeX</p></div>
           <div class="skill reveal"><h3><i class="dot dot-amber"></i>EDA &amp; Simulation</h3><p>Altium Designer · LTspice · Multisim · Quartus · ModelSim · DESim</p></div>
+          <div class="skill reveal"><h3><i class="dot dot-violet"></i>Digital Design</h3><p>Verilog RTL · FSM design · PS/2 protocol · VGA timing · on-chip ROM · LFSR · req/ack arbitration · static timing analysis (Quartus) · self-checking ModelSim testbenches</p></div>
           <div class="skill skill-wide reveal"><h3><i class="dot dot-blue"></i>Lab Equipment</h3><p>Oscilloscope · multimeter · EMI receiver · spectrum analyzer · vector network analyzer · signal generator · RF power amplifier · power meter · LCR meter · RF probes · LISN · GTEM cell · source meter · transient-pulse generator · ESD gun · load-dump simulator</p></div>
         </div>
       </section>
