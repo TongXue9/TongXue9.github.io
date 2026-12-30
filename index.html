@@ -270,6 +270,7 @@
               <ul class="xp-list">
                 <li>The <b>PS/2 receiver</b> synchronises the keyboard clock to the 50&nbsp;MHz system clock and checks each 11-bit frame's start, stop and odd-parity bits; make/break tracking gives exactly one turn per key press.</li>
                 <li><b>12 symmetric mazes</b> generated offline in Python live in on-chip ROM. A free-running 16-bit LFSR picks the layout, and the ROM address is {map, row, column}, so no multiplier is needed.</li>
+                <li><b>Players and enemies</b> are FSMs with a 2-bit heading, wall detection through their own ROM copy, a coin-driven speed table and armour that absorbs one hit. Two enemies follow mirrored patrol routes so both players face the same danger, and a route script checks every coin and the goal stay reachable.</li>
                 <li>A <b>fixed-priority arbiter</b> with a req/ack handshake lets 5 moving objects share one renderer, which redraws only the two 12×12 tiles a move touches instead of all 300 cells.</li>
                 <li>Text banners and the status sidebar are drawn by scanners with no extra frame buffers; BCD counters and comparator-based binary-to-decimal conversion avoid multipliers and dividers.</li>
               </ul>
@@ -282,19 +283,10 @@
             </div>
           </div>
 
-          <div class="maze-foot">
-            <div>
-              <p class="kicker mono">my part</p>
-              <div class="chips">
-                <span>PS/2 receiver &amp; key decoder</span><span>Game FSM</span><span>Map select &amp; maze ROM</span><span>Map &amp; route scripts (Python)</span><span>Renderer &amp; draw arbiter</span><span>Text banners</span><span>Round timer &amp; HEX display</span>
-              </div>
-              <p class="maze-credit">Holly built player movement, coins and armour, enemy patrols, cell colouring and the status sidebar. We did integration, testbenches and board testing together.</p>
-            </div>
-            <a class="diagram-link" href="assets/maze-race/block-diagram.png" target="_blank" rel="noopener">
-              <img src="assets/maze-race/block-diagram.png" alt="Maze Race hardware block diagram" loading="lazy" width="1920" height="1080" />
-              <span class="mono">Full hardware block diagram ↗</span>
-            </a>
-          </div>
+          <a class="diagram-link maze-diagram" href="assets/maze-race/block-diagram.png" target="_blank" rel="noopener">
+            <img src="assets/maze-race/block-diagram.png" alt="Maze Race hardware block diagram" loading="lazy" width="1920" height="1080" />
+            <span class="mono">Full hardware block diagram ↗</span>
+          </a>
         </article>
 
         <!-- 03 ACT -->

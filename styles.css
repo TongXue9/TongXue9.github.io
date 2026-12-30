@@ -1505,6 +1505,9 @@ b {
   color: var(--text);
   background: #0b0f16;
 }
+.maze-diagram {
+  margin-top: 28px;
+}
 .mini-grid-1 {
   grid-template-columns: 1fr;
 }
