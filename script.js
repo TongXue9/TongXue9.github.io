@@ -358,3 +358,41 @@ document.querySelectorAll(".toggle button").forEach((btn) => {
     drawEmc();
   });
 });
+
+/* fixed vs two-stage comparison */
+document.querySelectorAll("[data-compare]").forEach((root) => {
+  const img = root.querySelector("[data-compare-img]");
+  const cap = root.querySelector("[data-compare-cap]");
+  const buttons = root.querySelectorAll("[data-view]");
+  buttons.forEach((btn) => {
+    new Image().src = btn.dataset.src;
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      img.src = btn.dataset.src;
+      img.alt = btn.dataset.alt;
+      cap.textContent = btn.dataset.cap;
+    });
+  });
+});
+
+/* image lightbox */
+const lightbox = document.getElementById("lightbox");
+if (lightbox && typeof lightbox.showModal === "function") {
+  const lbImg = lightbox.querySelector("img");
+  document.querySelectorAll("[data-zoom]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const src = btn.querySelector("img");
+      lbImg.src = src.currentSrc || src.src;
+      lbImg.alt = src.alt;
+      lightbox.showModal();
+    });
+  });
+  lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
+} else {
+  document.querySelectorAll("[data-zoom]").forEach((btn) => {
+    btn.addEventListener("click", () => window.open(btn.querySelector("img").src, "_blank", "noopener"));
+  });
+}

@@ -98,7 +98,8 @@
         <div class="about-copy reveal">
           <p>
             I'm a second-year <strong>Electrical Engineering</strong> student at the University of Toronto (2T9 + PEY), interested in
-            analog/mixed-signal IC design, RF and high-speed circuits, and power electronics.
+            analog/mixed-signal IC design, RF and high-speed circuits, and power electronics. Outside coursework I am studying
+            MOSFET gate-drive trade-offs in simulation.
           </p>
           <p>
             At <strong>OmniVision</strong> I worked on IC- and system-level EMC for automotive driver ICs and radar modules, tracing
@@ -175,10 +176,143 @@
           <h2>Case studies</h2>
         </div>
 
-        <!-- 01 EMC -->
-        <article class="case reveal" id="emc" style="--c: var(--amber)">
+        <!-- 01 GATE DRIVE -->
+        <article class="case reveal" id="gate-drive" style="--c: var(--teal)">
           <div class="case-head">
             <span class="case-num mono">01</span>
+            <div>
+              <h3>How much does half a nanosecond matter in a MOSFET gate drive?</h3>
+              <p class="case-sub mono">Independent simulation study · Power electronics · LTspice · Python · Excel</p>
+            </div>
+          </div>
+          <p class="case-copy">
+            A faster turn-on shortens the time a MOSFET spends at high voltage and high current, but it also makes the drain
+            voltage fall faster. I asked whether one timed change in external gate resistance could reduce the energy entering the
+            drain while keeping the mean 90–10% drain-voltage slew at or below 2&nbsp;V/ns. The study uses a 24&nbsp;V, 5&nbsp;A
+            double-pulse test in LTspice.
+          </p>
+
+          <div class="gd-metrics">
+            <div class="metric"><b>13.23%</b><span>less drain energy over 300&nbsp;ns than the best qualifying fixed resistor, at the nominal point</span></div>
+            <div class="metric"><b>≤ 2 V/ns</b><span>mean drain slew in both compared cases (1.990 and 1.994&nbsp;V/ns)</span></div>
+            <div class="metric"><b>0.5 ns</b><span>later transition pushes the slew to 2.23&nbsp;V/ns, past the limit</span></div>
+            <div class="metric"><b>103</b><span>unique simulated configurations behind the result</span></div>
+          </div>
+
+          <div class="gd-compare" data-compare>
+            <figure class="media gd-view">
+              <div class="gd-toggle mono" role="group" aria-label="Gate drive profile">
+                <button type="button" aria-pressed="true" data-view="fixed"
+                  data-src="assets/gate-drive/fixed.png"
+                  data-alt="LTspice waveforms of the second turn-on with a fixed 14.9 ohm gate resistor; peak drain power 79.02 W"
+                  data-cap="Fixed 14.9 Ω, the lowest-energy fixed value that met the limit. Peak drain power reaches 79.02 W.">Fixed 14.9 Ω</button>
+                <button type="button" aria-pressed="false" data-view="staged"
+                  data-src="assets/gate-drive/two-stage.png"
+                  data-alt="LTspice waveforms of the second turn-on with gate resistance changing from 5 to 20 ohm at 26 ns; peak drain power 66.42 W"
+                  data-cap="5 Ω, then 20 Ω from 26 ns after the turn-on command. The drain voltage starts to fall about 29 ns earlier and peak drain power drops to 66.42 W.">Two-stage 5 → 20 Ω</button>
+              </div>
+              <button type="button" class="zoom-btn" data-zoom aria-label="Enlarge waveform screenshot">
+                <img src="assets/gate-drive/fixed.png" width="3070" height="1572" data-compare-img
+                  alt="LTspice waveforms of the second turn-on with a fixed 14.9 ohm gate resistor; peak drain power 79.02 W" />
+                <span class="zoom-hint mono">Click to enlarge</span>
+              </button>
+              <figcaption class="mono"><span data-compare-cap>Fixed 14.9 Ω, the lowest-energy fixed value that met the limit. Peak drain power reaches 79.02 W.</span>
+                <span class="gd-cap-note">LTspice, second turn-on at 5.01 A, 15.625 ps maximum step. Top to bottom: drain power, currents, drain voltage, driver and gate voltage. Same axes in both views; energy is integrated over the full 300 ns window.</span></figcaption>
+            </figure>
+            <div class="gd-table-wrap">
+              <table class="gd-table">
+                <caption class="kicker mono">nominal point, 5.01 A</caption>
+                <thead><tr><th scope="col"></th><th scope="col">Fixed 14.9 Ω</th><th scope="col">5 → 20 Ω</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Drain energy, 0–300 ns</th><td>0.5629 µJ</td><td class="hl">0.4884 µJ</td></tr>
+                  <tr><th scope="row">Mean drain slew</th><td>1.990 V/ns</td><td>1.994 V/ns</td></tr>
+                  <tr><th scope="row">90% → 10% crossing</th><td>54.6 → 64.6 ns</td><td>26.0 → 36.0 ns</td></tr>
+                  <tr><th scope="row">Peak drain power</th><td>79.02 W</td><td class="hl">66.42 W</td></tr>
+                  <tr><th scope="row">Peak drain current</th><td>5.32 A</td><td>5.38 A</td></tr>
+                </tbody>
+              </table>
+              <p class="note">Both edges take the same 10&nbsp;ns to fall, so they meet the slew limit equally. The difference is when the fall starts, and how long voltage and current overlap before it.</p>
+            </div>
+          </div>
+
+          <p class="kicker mono chain-label">method</p>
+          <div class="flow flow-compact" aria-label="Method">
+            <div class="flow-node"><b>Test bench</b><span>24 V · 100 µH · 5 A DPT</span></div>
+            <div class="flow-link"></div>
+            <div class="flow-node"><b>Drive law</b><span>5 Ω → R<sub>b</sub> at t<sub>0</sub> + t<sub>d</sub></span></div>
+            <div class="flow-link"></div>
+            <div class="flow-node"><b>Search</b><span>15 fixed · 34 staged</span></div>
+            <div class="flow-link"></div>
+            <div class="flow-node"><b>Constraint</b><span>mean slew ≤ 2 V/ns</span></div>
+            <div class="flow-link"></div>
+            <div class="flow-node flow-hot"><b>Refine</b><span>down to 15.625 ps step</span></div>
+          </div>
+
+          <div class="gd-cols">
+            <div>
+              <p class="kicker mono">why it works</p>
+              <p class="gd-text">
+                While the gate charges toward threshold, a low resistance lets the MOSFET take the load current from the
+                freewheeling diode sooner. Once the drain voltage starts to fall, gate current mostly charges the gate–drain
+                capacitance, so that phase sets dv/dt. Raising the resistance right at that boundary holds the voltage fall under the
+                limit after the current transfer has already happened quickly.
+              </p>
+            </div>
+            <div>
+              <p class="kicker mono">trade-offs</p>
+              <ul class="xp-list">
+                <li><b>The timing window is narrow.</b> At 25&nbsp;ns the energy rises to 0.620&nbsp;µJ and the advantage disappears; at 26.5&nbsp;ns it drops further but the slew reaches 2.227&nbsp;V/ns.</li>
+                <li><b>Robustness costs energy.</b> A 22&nbsp;Ω second stage met the limit at all five tested load and loop-inductance cases (4–6&nbsp;A, 2–10&nbsp;nH), but used more energy at the nominal point, and more than the fixed resistor at 10&nbsp;nH.</li>
+                <li>Peak drain current rises slightly, from 5.32 to 5.38&nbsp;A. The 2&nbsp;V/ns limit bounds the average fall rate only, not local peaks or ringing.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="gd-verify">
+            <p class="kicker mono">verification</p>
+            <ul>
+              <li><b>&lt; 0.1%</b><span>change in both headline energies when the maximum step is halved from 31.25 to 15.625&nbsp;ps</span></li>
+              <li><b>13.4% / 12.9%</b><span>reduction with 200&nbsp;ns and 500&nbsp;ns integration windows, so the result is not tied to the 300&nbsp;ns choice</span></li>
+              <li><b>0.44%</b><span>worst-case agreement between Python trapezoidal integration and LTspice's own integral across all 103 runs</span></li>
+            </ul>
+          </div>
+
+          <div class="gd-figs">
+            <figure class="media">
+              <button type="button" class="zoom-btn" data-zoom aria-label="Enlarge timing sweep">
+                <img src="assets/gate-drive/timing-sweep.png" width="2728" height="1146" loading="lazy"
+                  alt="Excel delay sweep: mean drain slew rises and drain energy falls as the resistance change moves from 25 to 27 ns, for 20 and 22 ohm second stages" />
+                <span class="zoom-hint mono">Click to enlarge</span>
+              </button>
+              <figcaption class="mono">Excel: delay sweep at 62.5 ps step. Slew rises and energy falls as the transition moves later.</figcaption>
+            </figure>
+            <figure class="media">
+              <button type="button" class="zoom-btn" data-zoom aria-label="Enlarge test bench screenshot">
+                <img src="assets/gate-drive/test-bench.png" width="3056" height="1568" loading="lazy"
+                  alt="LTspice double-pulse test bench schematic with the full pulse sequence of inductor current, drain voltage and gate drive" />
+                <span class="zoom-hint mono">Click to enlarge</span>
+              </button>
+              <figcaption class="mono">LTspice: original double-pulse test bench and full pulse sequence (functional check).</figcaption>
+            </figure>
+          </div>
+
+          <div class="gd-scope">
+            <p><b>Scope.</b> This is a simulation study with an idealized, instantaneous resistor change. No hardware was built or
+              measured, and the results make no claim about converter efficiency, thermal behaviour or EMI. The 13.23% figure is the
+              change in signed drain-terminal energy over 300&nbsp;ns at one operating point.</p>
+          </div>
+
+          <div class="gd-actions">
+            <a class="btn btn-primary magnetic" href="assets/gate-drive/Tong_Xue_Gate_Drive_Report.pdf" target="_blank" rel="noopener"><span>Read the technical report (PDF)</span></a>
+            <a class="btn btn-ghost magnetic" href="assets/gate-drive/Tong_Xue_Gate_Drive_Report.pdf" download><span>Download</span></a>
+            <span class="gd-actions-note mono">3-page IEEE-style report · not peer reviewed</span>
+          </div>
+        </article>
+
+        <!-- 02 EMC -->
+        <article class="case reveal" id="emc" style="--c: var(--amber)">
+          <div class="case-head">
+            <span class="case-num mono">02</span>
             <div>
               <h3>Hunting a gate-driver fault during DPI</h3>
               <p class="case-sub mono">OmniVision · Direct Power Injection · 150 kHz–400 MHz</p>
@@ -219,10 +353,10 @@
           </div>
         </article>
 
-        <!-- 02 MAZE RACE -->
+        <!-- 03 MAZE RACE -->
         <article class="case reveal" id="maze-race" style="--c: var(--violet)">
           <div class="case-head">
-            <span class="case-num mono">02</span>
+            <span class="case-num mono">03</span>
             <div>
               <h3>Maze Race: a two-player game built entirely in FPGA logic</h3>
               <p class="case-sub mono">ECE241 final project · Verilog · DE1-SoC (Cyclone V) · PS/2 · VGA · with Holly Liu</p>
@@ -289,10 +423,10 @@
           </a>
         </article>
 
-        <!-- 03 ACT -->
+        <!-- 04 ACT -->
         <article class="case reveal" style="--c: var(--teal)">
           <div class="case-head">
-            <span class="case-num mono">03</span>
+            <span class="case-num mono">04</span>
             <div>
               <h3>From human demos to an NPU: imitation learning on the edge</h3>
               <p class="case-sub mono">NXP · ACT · LeRobot · ONNX · i.MX 95 + Kinara Ara-2</p>
@@ -338,10 +472,10 @@
           </div>
         </article>
 
-        <!-- 04 CONTROL -->
+        <!-- 05 CONTROL -->
         <article class="case reveal" style="--c: var(--blue)">
           <div class="case-head">
-            <span class="case-num mono">04</span>
+            <span class="case-num mono">05</span>
             <div>
               <h3>Three control paths, one RoArm M3</h3>
               <p class="case-sub mono">NXP · ROS 2 Humble · MoveIt 2 · MuJoCo (Unitree SDK DDS) · ESP32 UART</p>
@@ -394,10 +528,10 @@
           </div>
         </article>
 
-        <!-- 05 small card -->
+        <!-- 06 small card -->
         <div class="mini-grid mini-grid-1">
           <article class="mini reveal glow-card" style="--c: var(--teal)">
-            <span class="case-num mono">05</span>
+            <span class="case-num mono">06</span>
             <h3>EMC mitigation playbook</h3>
             <p>On a corner-radar module, harness-dependent common-mode emissions were brought down <b>two CISPR&nbsp;25 classes</b> with a high-current common-mode choke on the supply line. At IC level, a 2–3&nbsp;MHz conducted peak was suppressed with feedthrough and bulk decoupling capacitors. Each fix was verified by re-test.</p>
             <div class="chips"><span>Filtering</span><span>Grounding</span><span>Shielding</span></div>
@@ -418,6 +552,7 @@
           <div class="skill reveal"><h3><i class="dot dot-violet"></i>Robotics &amp; ML</h3><p>ROS&nbsp;2 Humble · MoveIt&nbsp;2 · RViz · MuJoCo · FK / IK · PyTorch · LeRobot · ACT · ONNX · INT8 quantization · OpenCV</p></div>
           <div class="skill reveal"><h3><i class="dot dot-teal"></i>Languages</h3><p>Verilog · Python · C / C++ · MATLAB · Simulink · LaTeX</p></div>
           <div class="skill reveal"><h3><i class="dot dot-amber"></i>EDA &amp; Simulation</h3><p>Altium Designer · LTspice · Multisim · Quartus · ModelSim · DESim</p></div>
+          <div class="skill reveal"><h3><i class="dot dot-teal"></i>Power Electronics (simulation)</h3><p>Double-pulse testing · MOSFET gate drive · switching energy and dv/dt trade-offs · LTspice transient analysis · parameter sweeps · timestep convergence checks</p></div>
           <div class="skill reveal"><h3><i class="dot dot-violet"></i>Digital Design</h3><p>Verilog RTL · FSM design · PS/2 protocol · VGA timing · on-chip ROM · LFSR · req/ack arbitration · static timing analysis (Quartus) · self-checking ModelSim testbenches</p></div>
           <div class="skill skill-wide reveal"><h3><i class="dot dot-blue"></i>Lab Equipment</h3><p>Oscilloscope · multimeter · EMI receiver · spectrum analyzer · vector network analyzer · signal generator · RF power amplifier · power meter · LCR meter · RF probes · LISN · GTEM cell · source meter · transient-pulse generator · ESD gun · load-dump simulator</p></div>
         </div>
@@ -477,6 +612,11 @@
       <span>Toronto, ON</span>
       <a href="#top">Back to top ↑</a>
     </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+      <button type="button" class="lightbox-close mono" aria-label="Close">Close ✕</button>
+      <img alt="" />
+    </dialog>
 
     <script src="script.js"></script>
   </body>
