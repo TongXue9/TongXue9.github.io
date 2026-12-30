@@ -279,12 +279,20 @@
 
           <div class="gd-figs">
             <figure class="media">
-              <button type="button" class="zoom-btn" data-zoom aria-label="Enlarge timing sweep">
+              <button type="button" class="zoom-btn zoom-light" data-zoom aria-label="Enlarge parameter search">
+                <img src="assets/gate-drive/tradeoff-search.png" width="2756" height="1184" loading="lazy"
+                  alt="Excel parameter search: drain energy in the first 300 ns versus mean drain slew for fixed and two-stage gate resistance settings" />
+                <span class="zoom-hint mono">Click to enlarge</span>
+              </button>
+              <figcaption class="mono">Excel: energy vs. mean slew for 49 settings at 250 ps step. Each marker is one setting; the lines only follow spreadsheet order.</figcaption>
+            </figure>
+            <figure class="media">
+              <button type="button" class="zoom-btn zoom-light" data-zoom aria-label="Enlarge timing sweep">
                 <img src="assets/gate-drive/timing-sweep.png" width="2728" height="1146" loading="lazy"
                   alt="Excel delay sweep: mean drain slew rises and drain energy falls as the resistance change moves from 25 to 27 ns, for 20 and 22 ohm second stages" />
                 <span class="zoom-hint mono">Click to enlarge</span>
               </button>
-              <figcaption class="mono">Excel: delay sweep at 62.5 ps step. Slew rises and energy falls as the transition moves later.</figcaption>
+              <figcaption class="mono">Excel: delay sweep at 62.5 ps step. Moving the transition later lowers energy but raises slew.</figcaption>
             </figure>
             <figure class="media">
               <button type="button" class="zoom-btn" data-zoom aria-label="Enlarge test bench screenshot">
@@ -292,7 +300,7 @@
                   alt="LTspice double-pulse test bench schematic with the full pulse sequence of inductor current, drain voltage and gate drive" />
                 <span class="zoom-hint mono">Click to enlarge</span>
               </button>
-              <figcaption class="mono">LTspice: original double-pulse test bench and full pulse sequence (functional check).</figcaption>
+              <figcaption class="mono">LTspice: original double-pulse test bench and full pulse sequence.</figcaption>
             </figure>
           </div>
 

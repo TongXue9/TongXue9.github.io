@@ -1700,14 +1700,25 @@ b {
   color: var(--muted);
   line-height: 1.5;
 }
+.gd-view .zoom-btn {
+  padding: 14px 16px;
+}
 .gd-figs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
   margin-bottom: 24px;
 }
 .gd-figs .zoom-btn {
+  padding: 10px;
+  background: #0b0d10;
+}
+.gd-figs .zoom-light {
   background: #fff;
+}
+.gd-figs .media {
+  display: flex;
+  flex-direction: column;
 }
 .gd-scope {
   padding: 16px 20px;
@@ -1752,6 +1763,8 @@ b {
   display: block;
   width: 100%;
   height: auto;
+  padding: 16px;
+  background: inherit;
 }
 .lightbox-close {
   position: sticky;
